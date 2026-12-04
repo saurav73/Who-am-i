@@ -121,10 +121,10 @@
       </header>
 
       <div class="article-body reveal">
-        <p class="lead">The project that taught me React was Poem Sansar, a social platform where poetry enthusiasts post, share, and explore poems. I did not learn React from a course. I learned it because a real project kept asking questions the tutorials never covered, and this post is the beginner guide I wish I had read first.</p>
+        <p class="lead">The best way to learn React is to build something real. In this guide we build a small poetry platform, a place where people post, share, and explore poems, and learn components, props, state, and data fetching along the way. I did not learn React from a course. I learned it because a real project kept asking questions the tutorials never covered, and this post is the beginner guide I wish I had read first.</p>
 
         <h2>Think in components</h2>
-        <p>The mental shift that makes React click is this: stop thinking in pages and start thinking in components. A page is just components nested inside components. My poetry feed was not one big file. It was a <code>PoemCard</code> inside a <code>PoemFeed</code> inside an <code>App</code>, and each one had exactly one job. When something looked wrong, I knew exactly which small box to open.</p>
+        <p>The mental shift that makes React click is this: stop thinking in pages and start thinking in components. A page is just components nested inside components. The poetry feed is not one big file. It is a <code>PoemCard</code> inside a <code>PoemFeed</code> inside an <code>App</code>, and each one has exactly one job. When something looks wrong, you know exactly which small box to open.</p>
         <p>Start every feature by sketching boxes on paper. Draw the card, the feed, the header. Then each box becomes a component. This habit will save you more time than any library.</p>
 
         <div class="post-row-ad" aria-hidden="true">
@@ -176,7 +176,7 @@
         <p>Two rules cover most beginner bugs. First, never mutate state directly; always call the setter so React knows to re-render. Second, keep state as low in the tree as possible. The liked status lives in the button, not in the whole app, because nothing else needs to know about it.</p>
 
         <h2>Fetch data in one place</h2>
-        <p>My first version let every component fetch its own data, which meant the feed, the sidebar, and the profile page each fired off requests and each handled loading and error states differently. The fix was to fetch once, high in the tree, and pass the data down as props:</p>
+        <p>A common first version lets every component fetch its own data, which means the feed, the sidebar, and the profile page each fire off requests and each handle loading and error states differently. The fix is to fetch once, high in the tree, and pass the data down as props:</p>
         <pre><code>function PoemFeed() {
   const [poems, setPoems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -204,7 +204,7 @@
         <p>A few things worth noticing. The empty dependency array means the effect runs once, like a componentDidMount for function components. The <code>key</code> prop helps React track list items efficiently, and it must be stable and unique, which is why database ids are perfect for it. And the loading state is handled in exactly one place instead of being reinvented in every component.</p>
 
         <h2>What I would do differently</h2>
-        <p>Looking back at Poem Sansar, I would fetch data in fewer places and pass it down instead of letting every component fetch its own. I would also name things better from day one: <code>data</code>, <code>info</code>, and <code>temp</code> are names that rot. But the biggest lesson is simpler than any of that. React rewards you for building the smallest thing that works and then composing upward. Start with the card, then the feed, then the app. The framework meets you halfway if you let it.</p>
+        <p>Looking back, I would fetch data in fewer places and pass it down instead of letting every component fetch its own. I would also name things better from day one: <code>data</code>, <code>info</code>, and <code>temp</code> are names that rot. But the biggest lesson is simpler than any of that. React rewards you for building the smallest thing that works and then composing upward. Start with the card, then the feed, then the app. The framework meets you halfway if you let it.</p>
       </div>
 
       <nav class="post-nav" aria-label="More posts">
