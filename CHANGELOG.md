@@ -3,6 +3,12 @@
 Dated record of shipped work on this portfolio site. Newest first.
 
 ## 2026-12-04
+- work.html: added a Digital products section after the project cards with
+  three Whop product cards (Faceless YouTube Starter Kit, AI Automation
+  Starter Pack, 48 Laws Power Pack), each linking to its Whop page
+- work.html: description now mentions the digital products on Whop
+- No cache-bust bump: HTML-only change, no CSS/JS touched, all 47
+  references stay at ?v=20261006a
 - Fixed Poem Sansar project tags on `index.html` and `work.html`: they read React.js/JavaScript, but Poem Sansar is KavyaSetu, Laravel 12 + Blade from its first commit (laravel/framework in composer.json, 10 Blade views, no React code ever) — the same React error Saurav corrected on his CV on 2026-12-03. Tags now read Laravel/Blade, matching the KavyaSetu card on `work.html` (PHP/Laravel); sitemap lastmod bumped to 2026-12-04 for both changed pages
 - Flagged, not changed: the `react-beginners-poetry-platform.html` post still opens "The project that taught me React was Poem Sansar" — that framing line contradicts the Laravel history above, but it is Saurav's own story, so it stays until he says how to reframe it
 - README: outbound-link verification date moved to 2026-12-04 (all 7 live-site links on `projects.html` re-checked today, all HTTP 200; GitHub and Instagram profile links also 200; LinkedIn returns 999 to automated requests, a bot block, not a dead link)
