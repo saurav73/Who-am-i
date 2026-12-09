@@ -361,6 +361,7 @@ html[data-theme="anime"] .portrait-card img.profile-anime {
   top: 12px;
   left: 12px;
   width: calc(100% - 24px);
+  height: auto;
   aspect-ratio: 4 / 4.6;
   object-fit: cover;
   border-radius: 18px;
@@ -598,6 +599,7 @@ html[data-theme="anime"][data-anime="jjk"] .portrait-card.has-jjk-art img.profil
   top: 12px;
   left: 12px;
   width: calc(100% - 24px);
+  height: auto;
   aspect-ratio: 4 / 4.6;
   object-fit: cover;
   border-radius: 18px;
