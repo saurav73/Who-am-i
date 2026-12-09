@@ -3,6 +3,7 @@
 Dated record of shipped work on this portfolio site. Newest first.
 
 ## 2026-12-09
+- SEO identity update for the "Saurab Shrestha" name search: homepage and About titles/descriptions now carry both Saurav Shrestha and Saurab Shrestha, the homepage hero states the alternate spelling in visible copy, About links that exact spelling back home, and Person/ProfilePage/WebSite structured data now uses one shared @id with current GitHub, LinkedIn, Instagram and YouTube sameAs profiles (replacing the stale FinanceUnfilteredeee handle). Blog and post author/publisher references point to the same Person @id; profile links carry rel="me"; portrait preload/dimensions fixed for LCP/CLS; sitemap lastmod for home and About moved to 2026-12-09. HTML-only change, no CSS/JS touched, no cache-bust bump needed
 - contact.html: added autocomplete hints (name, email) to the contact form fields so browsers can autofill them (commit 93f7e32); HTML-only change, no CSS/JS touched, no cache-bust bump needed
 - sitemap.xml: lastmod for contact.html moved 2026-11-09 to 2026-12-09, matching its last commit date after 93f7e32 (commit cb5ebef)
 - README: outbound-link verification date moved to 2026-12-09 (all 7 live-site links on projects.html re-checked today, all HTTP 200; GitHub and Instagram profile links also 200; LinkedIn returns 999 to automated requests again, a bot block, not a dead link); the 3 Whop product links on work.html verified HTTP 200 again (commit 8c7dc03)
