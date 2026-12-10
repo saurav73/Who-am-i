@@ -532,7 +532,7 @@ html[data-theme="anime"] .exp-date {
 }
 
 /* card titles get ink punch */
-html[data-theme="anime"] .card h3 { text-shadow: 2px 2px 0 rgba(0, 0, 0, .45); }
+html[data-theme="anime"] .card h2, html[data-theme="anime"] .card h3 { text-shadow: 2px 2px 0 rgba(0, 0, 0, .45); }
 
 /* footer sign-off as a mini narrator box */
 html[data-theme="anime"] .footer-inner span:last-child {
