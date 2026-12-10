@@ -2,6 +2,13 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-10
+- Heading hierarchy fix on `contact.html`, `projects.html` and `work.html`: card titles sat as h3 directly under the page h1 with no h2 between; they are h2 now (the three Whop cards on `work.html` stay h3 under the Digital products h2). Card/method CSS selectors extended to cover both levels so nothing renders differently; cache-bust bumped to `20261210a` in all 16 content pages (commit b61c663)
+- README: current cache-bust version corrected to `20261210a`; it still said `20261006a` even though the Dec 9 portrait fix had already moved all 47 references to `20261209a` (commit 5b22453)
+- `404.html`: added the missing og:type, og:image (with alt and 592x619 dimensions, verified against the portrait file) and twitter:card/image meta, matching every other page; no canonical or og:url, since a 404 URL varies (commit cd7b91e)
+- Recorded late: the 2026-12-09 portrait fix (commit c6aad05, after that day's changelog entry was written) stopped the portrait photo stretching by adding `height: auto` to the global img rule and the anime portrait rules, with the cache-bust bump to `20261209a`
+- Re-verified: all 16 content pages now have exactly one h1 and no skipped heading levels, no internal link is broken, all JSON-LD blocks parse, all 47 cache-busting references share `v=20261210a`, and the showcase ban holds (no calculator projects on any page or post; the flagship $24 Whop guide stays off `work.html`)
+
 ## 2026-12-09
 - SEO identity update for the "Saurab Shrestha" name search: homepage and About titles/descriptions now carry both Saurav Shrestha and Saurab Shrestha, the homepage hero states the alternate spelling in visible copy, About links that exact spelling back home, and Person/ProfilePage/WebSite structured data now uses one shared @id with current GitHub, LinkedIn, Instagram and YouTube sameAs profiles (replacing the stale FinanceUnfilteredeee handle). Blog and post author/publisher references point to the same Person @id; profile links carry rel="me"; portrait preload/dimensions fixed for LCP/CLS; sitemap lastmod for home and About moved to 2026-12-09. HTML-only change, no CSS/JS touched, no cache-bust bump needed
 - contact.html: added autocomplete hints (name, email) to the contact form fields so browsers can autofill them (commit 93f7e32); HTML-only change, no CSS/JS touched, no cache-bust bump needed
