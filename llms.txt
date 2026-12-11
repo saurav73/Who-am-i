@@ -26,7 +26,7 @@ delivered to students across colleges in Nepal.
 ## Site map
 - Home: https://saurabshrestha.com.np/
 - About: https://saurabshrestha.com.np/about.html
-- Work: https://saurabshrestha.com.np/work.html
+- Work: https://saurabshrestha.com.np/work.html (also lists three digital products on Whop: Faceless YouTube Starter Kit, AI Automation Starter Pack, 48 Laws Power Pack, $6.99 each)
 - Projects (live sites): https://saurabshrestha.com.np/projects.html
 - Blog (Java, Spring Boot and React tutorials): https://saurabshrestha.com.np/blog.html
   - React and Spring Boot CORS errors: https://saurabshrestha.com.np/posts/react-spring-boot-cors-errors.html
