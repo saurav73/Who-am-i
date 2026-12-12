@@ -66,7 +66,9 @@
     if (subBar) {
       var btns = subBar.querySelectorAll(".sub-tab");
       for (var i = 0; i < btns.length; i++) {
-        btns[i].classList.toggle("is-active", btns[i].getAttribute("data-sub") === animeSub);
+        var isActive = btns[i].getAttribute("data-sub") === animeSub;
+        btns[i].classList.toggle("is-active", isActive);
+        btns[i].setAttribute("aria-pressed", isActive ? "true" : "false");
       }
     }
     var kicker = document.querySelector(".anime-kicker");
