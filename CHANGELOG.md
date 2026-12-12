@@ -2,6 +2,13 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-12
+- twitter:image: added the missing `twitter:image` + `twitter:image:alt` meta to the 13 pages that lacked it (blog, contact, projects, work, privacy, terms and all 7 posts; only home, about and 404 had it, while og:image was already on every page), so X/Twitter cards render the portrait everywhere (commit f981552)
+- apple-touch-icon: all 16 content pages now link `assets/img/apple-touch-icon.png` (180x180, verified) — the file sat in `assets/img/` unreferenced, so iOS home-screen saves fell back to a page screenshot (commit 7bfda03)
+- Anime sub-tabs: the One Piece / Jujutsu Kaisen toggle buttons now carry `type="button"` and `aria-pressed`, synced in `syncSubUI()` in `assets/js/main.js`; the selected sub-mode was previously visual-only via the `is-active` class. Cache-bust bumped to `20261212a` across all 47 references in the 16 content pages and the README version note updated; `node --check` passes on main.js (commit 758e8a0)
+- sitemap.xml: all 15 lastmods moved to 2026-12-12, since every listed page changed today (commit 8ef0434)
+- Re-verified: twitter:image and apple-touch-icon now present on all 16 content pages, all 47 cache-busting references share `v=20261212a`, and the showcase ban holds (no calculator projects in any HTML page or post)
+
 ## 2026-12-11
 - sitemap.xml: all 15 lastmods moved to 2026-12-10 (commit d8ca88b) — every page changed on 2026-12-10 by the cache-bust bump to 20261210a (commit b61c663) but no lastmod was moved that day, so all 15 entries were stale against their pages' last commit dates; the repo rule that every lastmod matches its page's last commit date holds again
 - llms.txt: the Work entry now notes the three Whop digital products listed on work.html (Faceless YouTube Starter Kit, AI Automation Starter Pack, 48 Laws Power Pack, $6.99 each, commit 91cb6dc) — the AI-crawler summary listed the page but not the Digital products section added 2026-12-04
