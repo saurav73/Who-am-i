@@ -2,6 +2,14 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-13
+- 404 page bug fix: `404.html` used the `.reveal` classes, which start at opacity 0, but never loaded `assets/js/main.js`, the script that adds `.in`, so the 404 content stayed invisible for visitors without reduced-motion enabled. It now loads main.js like every other page, which also applies the saved theme there (commit bfb3656)
+- og:image details: added the missing `og:image:alt`, `og:image:width` (592) and `og:image:height` (619) meta to the 13 pages that lacked them (blog, contact, projects, work, privacy, terms and all 7 posts; only home, about and 404 had them, while twitter:image:alt was already on all 16), so Open Graph scrapers get alt text and a size hint everywhere. Dimensions verified against the portrait file (commit e944b9f)
+- Article meta: all 7 posts now carry `article:published_time` and `article:section`, taken from the datePublished already in each post's JSON-LD and the section label already on the page; og:type was already `article`, but article scrapers had no published date or section to read (commit a34bd74)
+- Skip link: all 16 content pages now start with a skip-to-content link and `<main id="main" tabindex="-1">`, styled in `assets/css/main.css` and visible on focus, so keyboard users no longer tab through the pill nav, theme toggle and anime controls before reaching the content. Cache-bust bumped to `20261213a` across all 48 references (the 404 page now has 3 like the rest) and the README version note updated (commit fea4192)
+- sitemap.xml: all 15 lastmods moved to 2026-12-13, since every listed page changed today (commit f9eeb86)
+- Re-verified: og:image alt and dimensions, twitter:image and apple-touch-icon present on all 16 content pages, article meta present on all 7 posts with dates matching their JSON-LD, skip link and main target present on all 16 pages, all 48 cache-busting references share `v=20261213a`, sitemap XML parses, and the showcase ban holds (no calculator projects in any HTML page or post)
+
 ## 2026-12-12
 - twitter:image: added the missing `twitter:image` + `twitter:image:alt` meta to the 13 pages that lacked it (blog, contact, projects, work, privacy, terms and all 7 posts; only home, about and 404 had it, while og:image was already on every page), so X/Twitter cards render the portrait everywhere (commit f981552)
 - apple-touch-icon: all 16 content pages now link `assets/img/apple-touch-icon.png` (180x180, verified) — the file sat in `assets/img/` unreferenced, so iOS home-screen saves fell back to a page screenshot (commit 7bfda03)
