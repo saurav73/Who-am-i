@@ -2,6 +2,14 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-14
+- Toggle buttons: the theme and anime-mode toggle buttons now carry `type="button"` on all 15 pages that have them (30 buttons; the anime sub-mode tabs got it on 2026-12-12, but these toggles still defaulted to submit semantics). No button on the site is left without an explicit type (commit d6c22df)
+- Open Graph locale: all 16 content pages now declare `og:locale` `en_US`, and `404.html` also gained the `og:site_name` every other page already had; no page previously declared a locale for Open Graph scrapers (commit 6107129)
+- Post dates: the visible dates on `blog.html` and all 7 posts are now `<time datetime="...">` elements (14 dates), each datetime matching the datePublished already in the post's JSON-LD; the visible date was previously plain text with no machine-readable value (commit baac3ba)
+- Keyboard focus: `assets/css/main.css` now gives links and buttons a designed `:focus-visible` outline in the theme accent colour (only the skip link and nav tooltips had a designed focus state; everything else fell back to the browser default, and form fields keep their existing border + ring treatment). Cache-bust bumped to `20261214a` across all 48 references and the README version note updated (commit 14f1183)
+- sitemap.xml: all 15 lastmods moved to 2026-12-14, since every listed page changed today
+- Re-verified: og:locale and og:site_name present on all 16 content pages, no button lacks an explicit type, all 14 time datetimes match their posts' JSON-LD dates, exactly one h1 per page, all 15 JSON-LD blocks parse, sitemap XML parses, all 48 cache-busting references share `v=20261214a`, and the showcase ban holds (no calculator projects in any HTML page or post)
+
 ## 2026-12-13
 - 404 page bug fix: `404.html` used the `.reveal` classes, which start at opacity 0, but never loaded `assets/js/main.js`, the script that adds `.in`, so the 404 content stayed invisible for visitors without reduced-motion enabled. It now loads main.js like every other page, which also applies the saved theme there (commit bfb3656)
 - og:image details: added the missing `og:image:alt`, `og:image:width` (592) and `og:image:height` (619) meta to the 13 pages that lacked them (blog, contact, projects, work, privacy, terms and all 7 posts; only home, about and 404 had them, while twitter:image:alt was already on all 16), so Open Graph scrapers get alt text and a size hint everywhere. Dimensions verified against the portrait file (commit e944b9f)
