@@ -2,6 +2,13 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-15
+- Theme flash fix: all 16 content pages now apply the saved theme before first paint via a small inline script after the theme-color meta (sets data-theme/data-anime and the theme-color before the stylesheet, mirroring initTheme in main.js). Every page hardcoded data-theme="light" and main.js only runs at the end of body, so dark/anime visitors and prefers-color-scheme: dark visitors flashed the light theme on every load (commit 7358462)
+- Nav a11y: the active Blog nav item on all 7 posts is now aria-current="true" instead of "page" - on a post the Blog index is the current section, not the current page; the 6 section pages keep aria-current="page" on their own nav item (commit b895cac)
+- Breadcrumbs: all 7 posts now carry BreadcrumbList JSON-LD (Home > Blog > post, reusing each post's headline and canonical URL); they had BlogPosting schema but no structured trail back to the blog index (commit 07d60dd)
+- sitemap.xml: all 15 lastmods moved to 2026-12-15, since every listed page changed today (theme init script)
+- Re-verified: the inline theme script is present once on all 16 content pages before the main.css link and passes node --check plus stubbed logic tests (saved dark/anime/light, prefers-dark fallback, bleach sub-mode mapping to jjk), aria-current="page" remains only on the 6 section pages, all 22 JSON-LD blocks parse (15 before + 7 breadcrumbs), sitemap XML parses, all 48 cache-busting references still share v=20261214a (no CSS/JS file changed today, so no bump), and the showcase ban holds (no calculator projects in any HTML page or post)
+
 ## 2026-12-14
 - Toggle buttons: the theme and anime-mode toggle buttons now carry `type="button"` on all 15 pages that have them (30 buttons; the anime sub-mode tabs got it on 2026-12-12, but these toggles still defaulted to submit semantics). No button on the site is left without an explicit type (commit d6c22df)
 - Open Graph locale: all 16 content pages now declare `og:locale` `en_US`, and `404.html` also gained the `og:site_name` every other page already had; no page previously declared a locale for Open Graph scrapers (commit 6107129)
