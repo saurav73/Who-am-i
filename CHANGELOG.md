@@ -2,6 +2,13 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-16
+- No-JavaScript visibility: `assets/css/main.css` now renders `.reveal` content visible under `@media (scripting: none)`, mirroring the reduced-motion rule. The reveal classes start at opacity 0 and only `main.js` adds `.in`, so with scripting disabled the 136 reveal elements across the 16 pages stayed invisible. Cache-bust bumped to `20261216a` across all 48 references and the README version note updated (commit c9a68ea)
+- Post sections in structured data: all 7 posts now carry `articleSection` in their BlogPosting JSON-LD, reusing the section each post already declares in its `article:section` Open Graph meta and visible label; the structured data search engines read previously carried no section (commit dfcb456)
+- Author meta: all 16 content pages now carry `<meta name="author" content="Saurav Shrestha">`; every page already declared description, Open Graph and Twitter meta and the posts carry a visible byline and Person JSON-LD, but no page carried the standard author meta scrapers and reader tools read (commit c3c79ed)
+- sitemap.xml: all 15 lastmods moved to 2026-12-16, since every listed page changed today (cache-bust and author meta)
+- Re-verified: the scripting:none rule is present once in main.css, articleSection matches article:section on all 7 posts, author meta present on all 16 content pages, all 22 JSON-LD blocks parse, sitemap XML parses, all 48 cache-busting references share `v=20261216a`, and the showcase ban holds (no calculator projects in any HTML page or post)
+
 ## 2026-12-15
 - Theme flash fix: all 16 content pages now apply the saved theme before first paint via a small inline script after the theme-color meta (sets data-theme/data-anime and the theme-color before the stylesheet, mirroring initTheme in main.js). Every page hardcoded data-theme="light" and main.js only runs at the end of body, so dark/anime visitors and prefers-color-scheme: dark visitors flashed the light theme on every load (commit 7358462)
 - Nav a11y: the active Blog nav item on all 7 posts is now aria-current="true" instead of "page" - on a post the Blog index is the current section, not the current page; the 6 section pages keep aria-current="page" on their own nav item (commit b895cac)
