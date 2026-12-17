@@ -2,6 +2,13 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-17
+- Keyboard nav visibility: `assets/css/main.css` now reveals the pill nav under `:focus-within` while it carries `.nav-hidden`. `main.js` hides the nav on scroll down with opacity 0 and pointer-events none, but its links and toggle buttons stay in the tab order, so keyboard users tabbed through invisible off-screen controls. Cache-bust bumped to `20261217a` across all 48 references and the README version note updated (commit 715543c)
+- Decorative icons: the 273 inline SVG icons that lacked it now carry `aria-hidden="true"` and `focusable="false"` across the 16 content pages; only the 30 anime-mode icons had aria-hidden before, even though every icon sits beside a text label or inside an aria-labelled button and none carries a title (commit a9b94ec)
+- Post descriptions in structured data: all 7 posts now carry `description` in their BlogPosting JSON-LD, reusing the exact text each post already declares in its meta description; the structured data previously carried headline, dates, author and section but no description (commit 84de36c)
+- sitemap.xml: all 15 lastmods moved to 2026-12-17, since every listed page changed today (cache-bust and icon aria-hidden)
+- Re-verified: the :focus-within rule is present once in main.css, all 303 inline SVGs now carry aria-hidden, each BlogPosting description matches its post's meta description, all 22 JSON-LD blocks parse, sitemap XML parses, all 48 cache-busting references share `v=20261217a`, and the showcase ban holds (no calculator projects in any HTML page or post)
+
 ## 2026-12-16
 - No-JavaScript visibility: `assets/css/main.css` now renders `.reveal` content visible under `@media (scripting: none)`, mirroring the reduced-motion rule. The reveal classes start at opacity 0 and only `main.js` adds `.in`, so with scripting disabled the 136 reveal elements across the 16 pages stayed invisible. Cache-bust bumped to `20261216a` across all 48 references and the README version note updated (commit c9a68ea)
 - Post sections in structured data: all 7 posts now carry `articleSection` in their BlogPosting JSON-LD, reusing the section each post already declares in its `article:section` Open Graph meta and visible label; the structured data search engines read previously carried no section (commit dfcb456)
