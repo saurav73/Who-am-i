@@ -127,6 +127,14 @@ button:focus-visible {
   pointer-events: none;
 }
 
+/* Keyboard users tab into the nav even while it is scrolled away;
+   bring it back on focus instead of leaving focus invisible off-screen. */
+.pill-nav.nav-hidden:focus-within {
+  transform: translateX(-50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
 .nav-group { display: flex; align-items: center; gap: 4px; }
 
 .nav-divider {
