@@ -941,3 +941,16 @@ footer {
 .post-row-ad { padding: 26px 4px; border-bottom: 1px solid var(--hairline); }
 .post-row-ad:empty { display: none; }
 .article-body .post-row-ad { padding: 30px 0; border-bottom: none; }
+
+/* ---------- print ----------
+   Fixed chrome (pill nav, skip link, anime sub-tabs, petal canvas) and
+   ad rows repeat or float over every printed page, and .reveal content
+   below the fold is still opacity 0 until scrolled to, so printing a
+   post dropped both the navigation overlay and unrevealed sections. */
+@media print {
+  .pill-nav, .skip-link, .anime-sub, #petals, .post-row-ad { display: none !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  body { padding-bottom: 0; }
+  .article-head { padding-top: 24px; }
+  .wrap { width: 100%; }
+}
