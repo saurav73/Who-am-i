@@ -209,7 +209,26 @@
     jjk: { colors: ["#FF6B6B", "#E5383B", "#FF8C42"], shape: "orb", rise: true, count: 42, glow: 12 }
   };
   var particleMode = PARTICLE_MODES.jjk;
-  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var reduceMotionQuery = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  var reduceMotion = !!(reduceMotionQuery && reduceMotionQuery.matches);
+  /* Honour the setting if it changes mid-session too: enabling reduced
+     motion stops a running petal canvas at once, disabling it resumes
+     petals when anime mode is active. */
+  if (reduceMotionQuery) {
+    var onReduceMotionChange = function () {
+      reduceMotion = reduceMotionQuery.matches;
+      if (reduceMotion) {
+        stopPetals();
+      } else if (root.getAttribute("data-theme") === "anime") {
+        startPetals();
+      }
+    };
+    if (reduceMotionQuery.addEventListener) {
+      reduceMotionQuery.addEventListener("change", onReduceMotionChange);
+    } else if (reduceMotionQuery.addListener) {
+      reduceMotionQuery.addListener(onReduceMotionChange);
+    }
+  }
 
   function newPetal(anywhere) {
     var colors = particleMode.colors;
