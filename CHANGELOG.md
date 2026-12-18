@@ -2,6 +2,13 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-18
+- Read times: the four shorter posts (ESP32, book marketplace, poetry platform, REST API best practices; article bodies 699-753 words) now say 4 min read in their headers, matching what `blog.html` already listed for them; every post header previously claimed 5 min regardless of length, while the three 864-944 word posts keep 5 min in both places (commit 9859caf)
+- Reduced motion: `assets/js/main.js` now listens for `prefers-reduced-motion` changes mid-session instead of reading the setting once at load, so enabling it while the anime petal canvas is running stops the animation immediately and disabling it resumes petals in anime mode. Cache-bust bumped to `20261218a` across all 48 references and the README version note updated (commit 27d2b2e)
+- Print stylesheet: `assets/css/main.css` gained an `@media print` block hiding the fixed pill nav, skip link, anime sub-tabs, petal canvas and ad rows, forcing `.reveal` content visible (below-the-fold sections were still opacity 0 because printing never scrolls them into view), and dropping the 150px article-head offset that only clears the fixed nav (commit 9133b53)
+- sitemap.xml: all 15 lastmods moved to 2026-12-18, since every listed page changed today (cache-bust)
+- Re-verified: post-header read times match blog.html for all 7 posts, node --check passes on main.js, main.css braces balance with exactly one @media print block, all 22 JSON-LD blocks parse, sitemap XML parses, all 48 cache-busting references share `v=20261218a`, and the showcase ban holds (no calculator projects in any HTML page or post)
+
 ## 2026-12-17
 - Keyboard nav visibility: `assets/css/main.css` now reveals the pill nav under `:focus-within` while it carries `.nav-hidden`. `main.js` hides the nav on scroll down with opacity 0 and pointer-events none, but its links and toggle buttons stay in the tab order, so keyboard users tabbed through invisible off-screen controls. Cache-bust bumped to `20261217a` across all 48 references and the README version note updated (commit 715543c)
 - Decorative icons: the 273 inline SVG icons that lacked it now carry `aria-hidden="true"` and `focusable="false"` across the 16 content pages; only the 30 anime-mode icons had aria-hidden before, even though every icon sits beside a text label or inside an aria-labelled button and none carries a title (commit a9b94ec)
