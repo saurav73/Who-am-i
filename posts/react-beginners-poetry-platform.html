@@ -192,7 +192,7 @@
 
         <h2>Props in, UI out</h2>
         <p>A component is a function that takes props and returns UI. The poem card below receives a poem object and renders it. Nothing more. Because it only depends on its props, I could reuse the same card in the main feed, on profile pages, and in search results without changing a line:</p>
-        <pre><code>function PoemCard({ poem }) {
+        <pre tabindex="0"><code>function PoemCard({ poem }) {
   return (
     &lt;article className="poem-card"&gt;
       &lt;h3&gt;{poem.title}&lt;/h3&gt;
@@ -209,7 +209,7 @@
 
         <h2>State is a snapshot</h2>
         <p>The idea that confused me longest was state. It finally clicked when I stopped thinking of it as a variable and started thinking of it as a snapshot: every render is a photograph of your state at one moment. Here is the like button from a poem card:</p>
-        <pre><code>function LikeButton({ initialLikes }) {
+        <pre tabindex="0"><code>function LikeButton({ initialLikes }) {
   const [likes, setLikes] = useState(initialLikes);
   const [liked, setLiked] = useState(false);
 
@@ -228,7 +228,7 @@
 
         <h2>Fetch data in one place</h2>
         <p>A common first version lets every component fetch its own data, which means the feed, the sidebar, and the profile page each fire off requests and each handle loading and error states differently. The fix is to fetch once, high in the tree, and pass the data down as props:</p>
-        <pre><code>function PoemFeed() {
+        <pre tabindex="0"><code>function PoemFeed() {
   const [poems, setPoems] = useState([]);
   const [loading, setLoading] = useState(true);
 

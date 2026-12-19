@@ -192,7 +192,7 @@
 
         <h2>Wiring the DHT11</h2>
         <p>The DHT11 is the classic beginner sensor. It reports temperature and humidity over a single digital pin, which keeps wiring trivial. Connect its VCC to the ESP32's 3V3 pin, GND to GND, and the data pin to GPIO 15. Install the <code>DHT sensor library</code> by Adafruit in the Arduino IDE, select your ESP32 board, and flash this sketch:</p>
-        <pre><code>#include &lt;DHT.h&gt;
+        <pre tabindex="0"><code>#include &lt;DHT.h&gt;
 
 #define DHT_PIN 15
 #define DHT_TYPE DHT11
@@ -223,7 +223,7 @@ void loop() {
 
         <h2>Switching real loads with a relay</h2>
         <p>Reading a sensor is satisfying, but automation means <em>doing</em> something. A relay module lets the ESP32 switch mains-powered devices like a fan or a water pump. Wire the relay's VCC to the ESP32's 5V pin (VIN), GND to GND, and the IN pin to GPIO 23. Then extend the sketch so the fan kicks in when the room gets hot:</p>
-        <pre><code>#define RELAY_PIN 23
+        <pre tabindex="0"><code>#define RELAY_PIN 23
 #define TEMP_LIMIT 30.0
 
 void setup() {

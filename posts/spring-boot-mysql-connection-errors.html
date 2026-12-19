@@ -187,7 +187,7 @@
 
         <h2>Error 1: "Failed to configure a DataSource"</h2>
         <p>This is the most common one, and it means Spring Boot could not build a database connection at all. Two usual causes: the MySQL driver dependency is missing, or the connection properties are misspelled. Your <code>pom.xml</code> needs both JPA and the driver:</p>
-        <pre><code>&lt;dependency&gt;
+        <pre tabindex="0"><code>&lt;dependency&gt;
     &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
     &lt;artifactId&gt;spring-boot-starter-data-jpa&lt;/artifactId&gt;
 &lt;/dependency&gt;
@@ -212,12 +212,12 @@
 
         <h2>Error 2: "Access denied for user 'root'@'localhost'"</h2>
         <p>Good news disguised as bad news: this error means MySQL is running and Spring reached it, but the credentials were rejected. The fix is to verify the username and password with the MySQL client directly, before touching Spring:</p>
-        <pre><code>mysql -u root -p</code></pre>
+        <pre tabindex="0"><code>mysql -u root -p</code></pre>
         <p>If the client rejects you too, the password in your properties file is wrong, full stop. If the client accepts you but Spring does not, look for stray spaces or quotes around the values in <code>application.properties</code>, or a second properties file overriding the first. During development, keep credentials in environment variables rather than committing them to Git; it also makes this class of mistake easier to spot.</p>
 
         <h2>Error 3: "Unknown database 'hoteldb'"</h2>
         <p>Spring Boot does not create the database for you. It can create tables inside a database with <code>ddl-auto</code>, but the database itself must exist first. Create it once:</p>
-        <pre><code>CREATE DATABASE hoteldb;</code></pre>
+        <pre tabindex="0"><code>CREATE DATABASE hoteldb;</code></pre>
         <p>This error usually appears after a rename: you changed the database name in your URL but forgot to create the new one. If you keep one SQL setup script next to your project and run it before the first launch, this error disappears forever.</p>
 
         <h2>Error 4: "Communications link failure"</h2>
@@ -227,13 +227,13 @@
 
         <h2>Error 5: timezone and SSL warnings</h2>
         <p>Sometimes the app starts but the logs scream. The classic warning is <code>The server time zone value '...' is unrecognized</code>, which the connector resolves if you name a timezone explicitly:</p>
-        <pre><code>spring.datasource.url=jdbc:mysql://localhost:3306/hoteldb?serverTimezone=UTC</code></pre>
+        <pre tabindex="0"><code>spring.datasource.url=jdbc:mysql://localhost:3306/hoteldb?serverTimezone=UTC</code></pre>
         <p>The other warning is about SSL: the connector wants an encrypted connection and your local MySQL does not have one. On a local development machine you can silence it with <code>useSSL=false</code> on the URL. Keep that off in production; warnings you silence in development have a way of following you.</p>
         <p>One more noisy startup line worth knowing: Hibernate logging that the connection pool started and added a connection is good news, it means the pool reached MySQL. A "connection is not available" message later means queries are waiting too long for a free connection, which usually points at an unclosed transaction or a slower query than you expected, not at the connection config.</p>
 
         <h2>A working config to copy</h2>
         <p>Here is the full set of properties that a working local setup boils down to. Adjust the database name, user, and password to your machine:</p>
-        <pre><code>spring.datasource.url=jdbc:mysql://localhost:3306/hoteldb
+        <pre tabindex="0"><code>spring.datasource.url=jdbc:mysql://localhost:3306/hoteldb
 spring.datasource.username=root
 spring.datasource.password=root
 spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver

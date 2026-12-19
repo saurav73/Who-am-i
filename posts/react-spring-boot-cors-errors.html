@@ -205,7 +205,7 @@
 
         <h2>The proper fix: configure CORS on the server</h2>
         <p>The clean fix is to tell Spring Boot which origins are allowed. A global configuration class keeps it in one place instead of sprinkling <code>@CrossOrigin</code> on every controller:</p>
-        <pre><code>@Configuration
+        <pre tabindex="0"><code>@Configuration
 public class CorsConfig implements WebMvcConfigurer {
 
     @Override
@@ -222,7 +222,7 @@ public class CorsConfig implements WebMvcConfigurer {
 
         <h2>The trap: Spring Security eats your preflight</h2>
         <p>This is where most beginners get stuck. The CORS config above does nothing if Spring Security is in the picture, because the security filter chain rejects the <code>OPTIONS</code> preflight before it ever reaches the CORS handler. The result is a 401 or 403 on the preflight, and the browser reports a CORS error even though CORS was configured. Wire CORS into the security chain explicitly:</p>
-        <pre><code>@Bean
+        <pre tabindex="0"><code>@Bean
 public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
     http
         .cors(Customizer.withDefaults())
@@ -248,7 +248,7 @@ public CorsConfigurationSource corsConfigurationSource() {
 
         <h2>The dev shortcut: a React proxy</h2>
         <p>When you are only developing locally, you can dodge CORS entirely. Add this to your <code>package.json</code> in a Create React App project:</p>
-        <pre><code>"proxy": "http://localhost:8080"</code></pre>
+        <pre tabindex="0"><code>"proxy": "http://localhost:8080"</code></pre>
         <p>Then call the API with relative paths, like <code>fetch("/api/rooms")</code>. The dev server forwards those requests to Spring Boot, so the browser sees a same-origin call and CORS never applies. Treat it as a development shortcut only; in production, configure CORS properly on the backend, because the proxy does not exist there.</p>
 
         <h2>Two rules that save you later</h2>

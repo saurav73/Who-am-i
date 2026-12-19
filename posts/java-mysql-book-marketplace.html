@@ -176,7 +176,7 @@
 
         <h2>Start with the data</h2>
         <p>Before writing any Java, I sketched the database on paper. A marketplace lives or dies on its data model, and getting the tables right first made everything after it easier. The core was three tables:</p>
-        <pre><code>CREATE TABLE users (
+        <pre tabindex="0"><code>CREATE TABLE users (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   name VARCHAR(100) NOT NULL,
   email VARCHAR(150) NOT NULL UNIQUE,
@@ -218,7 +218,7 @@ CREATE TABLE books (
 
         <h2>Validate on both sides</h2>
         <p>Client-side validation gives instant feedback, but it is a courtesy, not security. Anyone can bypass it with curl, so the server must validate everything again. My rule was simple: the frontend validates for kindness, the backend validates for truth. A price must be positive, an email must look like an email, and a listing must belong to the logged-in user before any write happens:</p>
-        <pre><code>public void createListing(BookListing listing, long userId) {
+        <pre tabindex="0"><code>public void createListing(BookListing listing, long userId) {
     if (listing.getPrice() &lt; 0) {
         throw new IllegalArgumentException("Price cannot be negative");
     }

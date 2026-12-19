@@ -197,7 +197,7 @@
 
         <h2>Validate at the door</h2>
         <p>Never trust the request body. Jakarta validation annotations let you declare the rules right on your DTO, and Spring enforces them before your code even runs. Here is a booking request object from my project:</p>
-        <pre><code>public class BookingRequest {
+        <pre tabindex="0"><code>public class BookingRequest {
 
     @NotNull(message = "Room id is required")
     private Long roomId;
@@ -220,7 +220,7 @@
 
         <h2>One place for errors</h2>
         <p>Scattered try-catch blocks produce inconsistent APIs: one endpoint returns a stack trace, another returns an empty 500. A single <code>@RestControllerAdvice</code> class fixes this for the whole application:</p>
-        <pre><code>@RestControllerAdvice
+        <pre tabindex="0"><code>@RestControllerAdvice
 public class ApiExceptionHandler {
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -243,14 +243,14 @@ public class ApiExceptionHandler {
 
         <h2>Keep secrets out of code</h2>
         <p>Database passwords do not belong in <code>application.properties</code> committed to Git. Use environment variables and reference them:</p>
-        <pre><code>spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/hotel}
+        <pre tabindex="0"><code>spring.datasource.url=${DB_URL:jdbc:mysql://localhost:3306/hotel}
 spring.datasource.username=${DB_USER:root}
 spring.datasource.password=${DB_PASSWORD:}</code></pre>
         <p>The part after the colon is a local default, so the app still runs on your machine with zero setup while production injects real secrets. Add <code>application-prod.properties</code> to <code>.gitignore</code> discipline and you will never leak a credential in a repo again.</p>
 
         <h2>Paginate every list</h2>
         <p>The endpoint I am most embarrassed about returned every booking in the database in a single response. It worked fine with forty test rows and would have collapsed with forty thousand. Spring Data makes pagination almost free, so there is no excuse:</p>
-        <pre><code>@GetMapping("/rooms")
+        <pre tabindex="0"><code>@GetMapping("/rooms")
 public Page&lt;RoomResponse&gt; listRooms(
         @RequestParam(defaultValue = "0") int page,
         @RequestParam(defaultValue = "20") int size) {
