@@ -645,3 +645,23 @@ html[data-theme="anime"][data-anime="jjk"] .sub-tab.is-active {
   font-size: clamp(54px, 12vw, 150px);
 }
 .at-jjk .at-sub { text-shadow: 4px 4px 0 #5C0A14; }
+
+/* ---------- reduced motion (late overrides) ----------
+   The reduced-motion block earlier in this file predates the portrait
+   rules below it, so equal-or-higher-specificity animation rules later
+   in the cascade (portrait float, ken-burns zoom, shine sweep, aura
+   pulse, JJK art) silently won and anime mode kept animating for
+   reduced-motion visitors. These overrides sit last so they win.
+   The anime/JJK portraits start at opacity 0 and rely on the fade-in
+   animation to appear, so they are pinned visible here. */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="anime"] .portrait-card,
+  html[data-theme="anime"] .portrait-card::after,
+  html[data-theme="anime"] .portrait-card img,
+  html[data-theme="anime"] .portrait-shine::before { animation: none; }
+  html[data-theme="anime"] .portrait-card img.profile-anime,
+  html[data-theme="anime"][data-anime="jjk"] .portrait-card.has-jjk-art img.profile-jjk {
+    animation: none;
+    opacity: 1;
+  }
+}
