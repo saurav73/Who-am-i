@@ -147,6 +147,31 @@
     }
   }
 
+  /* Follow OS light/dark changes live for visitors who never picked a
+     theme: initTheme reads prefers-color-scheme once at load, so an OS
+     switch mid-session (scheduled dark mode) left the site in the old
+     scheme until reload. A saved choice always wins; in anime mode only
+     the theme it will exit back to is updated. */
+  var colorSchemeQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+  if (colorSchemeQuery) {
+    var onColorSchemeChange = function () {
+      var next = colorSchemeQuery.matches ? "dark" : "light";
+      var saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* ignore */ }
+      if (THEMES.indexOf(saved) !== -1) {
+        if (saved === "anime") { lastNormal = next; }
+        return;
+      }
+      if (root.getAttribute("data-theme") === "anime") { lastNormal = next; return; }
+      applyTheme(next);
+    };
+    if (colorSchemeQuery.addEventListener) {
+      colorSchemeQuery.addEventListener("change", onColorSchemeChange);
+    } else if (colorSchemeQuery.addListener) {
+      colorSchemeQuery.addListener(onColorSchemeChange);
+    }
+  }
+
   /* light/dark toggle (also exits anime mode back to the previous theme) */
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {
