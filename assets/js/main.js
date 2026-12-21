@@ -172,6 +172,32 @@
     }
   }
 
+  /* Sync theme choices made in another tab: the toggles persist to
+     localStorage, but an already-open tab kept its old theme (and anime
+     sub-mode) until reload. The storage event only fires in other tabs,
+     so applying it here cannot loop. A cleared theme falls back to the
+     OS scheme, matching initTheme. */
+  window.addEventListener("storage", function (ev) {
+    if (ev.key === THEME_KEY) {
+      if (ev.newValue === null) {
+        applyTheme(colorSchemeQuery && colorSchemeQuery.matches ? "dark" : "light");
+      } else if (THEMES.indexOf(ev.newValue) !== -1) {
+        var cur = root.getAttribute("data-theme");
+        if (ev.newValue === "anime" && (cur === "light" || cur === "dark")) {
+          lastNormal = cur;
+        }
+        applyTheme(ev.newValue);
+      }
+    } else if (ev.key === SUB_KEY) {
+      var sub = ev.newValue === "bleach" ? "jjk" : ev.newValue;
+      if (sub === "onepiece" || sub === "jjk") {
+        animeSub = sub;
+        syncSubUI();
+        if (root.getAttribute("data-theme") === "anime") { restartPetals(); }
+      }
+    }
+  });
+
   /* light/dark toggle (also exits anime mode back to the previous theme) */
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {
