@@ -411,7 +411,7 @@
     if (!src || src.indexOf("profile-anime.jpg") === -1) { return; }
     var img = document.createElement("img");
     img.className = "profile-jjk";
-    img.alt = "Sukuna-inspired anime portrait of Saurav Shrestha";
+    img.alt = ""; /* decorative duplicate of the labelled portrait */
     img.setAttribute("aria-hidden", "true");
     img.addEventListener("load", function () {
       card.classList.add("has-jjk-art");
