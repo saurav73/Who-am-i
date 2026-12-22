@@ -28,6 +28,9 @@
   var SUB_KEY = "ss-anime-sub-v2"; /* v2: default sub-mode is now JJK */
   var animeSub = "jjk"; /* anime sub-mode: "onepiece" | "jjk" */
   var subBar = document.getElementById("anime-sub");
+  var animeTransitionTimers = [];
+  var animeTransitionOverlay = null;
+  var pendingAnimeEntry = false; /* entry transition started, theme not applied yet */
   var KICKERS = {
     onepiece: "第1話 · THE DEVELOPER ARC",
     jjk: "呪術廻戦 · MALEVOLENT SHRINE"
@@ -179,6 +182,7 @@
      OS scheme, matching initTheme. */
   window.addEventListener("storage", function (ev) {
     if (ev.key === THEME_KEY) {
+      cancelAnimeTransition();
       if (ev.newValue === null) {
         applyTheme(colorSchemeQuery && colorSchemeQuery.matches ? "dark" : "light");
       } else if (THEMES.indexOf(ev.newValue) !== -1) {
@@ -201,6 +205,7 @@
   /* light/dark toggle (also exits anime mode back to the previous theme) */
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {
+      cancelAnimeTransition();
       var cur = root.getAttribute("data-theme");
       var next = cur === "anime" ? lastNormal : (cur === "dark" ? "light" : "dark");
       applyTheme(next);
@@ -211,8 +216,12 @@
   /* dedicated anime mode button */
   if (animeBtn) {
     animeBtn.addEventListener("click", function () {
+      /* A second click during the entry transition is a toggle-off, even
+         though data-theme has not flipped to anime yet. */
+      var wasPending = pendingAnimeEntry;
+      cancelAnimeTransition();
       var cur = root.getAttribute("data-theme");
-      var next = cur === "anime" ? lastNormal : "anime";
+      var next = (wasPending || cur === "anime") ? lastNormal : "anime";
       if (next === "anime" && !reduceMotion) {
         playAnimeTransition(next);
       } else {
@@ -223,7 +232,21 @@
   }
 
   /* ---------- dramatic entry transition into anime mode ---------- */
+  function cancelAnimeTransition() {
+    for (var i = 0; i < animeTransitionTimers.length; i++) {
+      window.clearTimeout(animeTransitionTimers[i]);
+    }
+    animeTransitionTimers = [];
+    if (animeTransitionOverlay && animeTransitionOverlay.parentNode) {
+      animeTransitionOverlay.parentNode.removeChild(animeTransitionOverlay);
+    }
+    animeTransitionOverlay = null;
+    pendingAnimeEntry = false;
+  }
+
   function playAnimeTransition(next) {
+    cancelAnimeTransition();
+    pendingAnimeEntry = true;
     var ov = document.createElement("div");
     ov.className = "anime-transition";
     ov.setAttribute("aria-hidden", "true");
@@ -243,11 +266,17 @@
     ov.appendChild(flash);
     ov.appendChild(burst);
     document.body.appendChild(ov);
-    window.setTimeout(function () { applyTheme(next); }, 200);
-    window.setTimeout(function () { ov.classList.add("at-out"); }, 950);
-    window.setTimeout(function () {
+    animeTransitionOverlay = ov;
+    animeTransitionTimers.push(window.setTimeout(function () {
+      pendingAnimeEntry = false;
+      applyTheme(next);
+    }, 200));
+    animeTransitionTimers.push(window.setTimeout(function () { ov.classList.add("at-out"); }, 950));
+    animeTransitionTimers.push(window.setTimeout(function () {
       if (ov.parentNode) { ov.parentNode.removeChild(ov); }
-    }, 1350);
+      if (animeTransitionOverlay === ov) { animeTransitionOverlay = null; }
+      animeTransitionTimers = [];
+    }, 1350));
   }
 
   /* ---------- sakura petals (anime mode only) ---------- */
