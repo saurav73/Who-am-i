@@ -32,8 +32,8 @@
   var animeTransitionOverlay = null;
   var pendingAnimeEntry = false; /* entry transition started, theme not applied yet */
   var KICKERS = {
-    onepiece: "第1話 · THE DEVELOPER ARC",
-    jjk: "呪術廻戦 · MALEVOLENT SHRINE"
+    onepiece: { jp: "第1話", en: "THE DEVELOPER ARC" },
+    jjk: { jp: "呪術廻戦", en: "MALEVOLENT SHRINE" }
   };
 
   function updateToggleLabel(theme) {
@@ -75,7 +75,11 @@
       }
     }
     var kicker = document.querySelector(".anime-kicker");
-    if (kicker && KICKERS[animeSub]) { kicker.textContent = KICKERS[animeSub]; }
+    if (kicker && KICKERS[animeSub]) {
+      /* Keep the Japanese half in a lang="ja" span (static strings only)
+         so screen readers do not read it with an English voice. */
+      kicker.innerHTML = '<span lang="ja">' + KICKERS[animeSub].jp + "</span> · " + KICKERS[animeSub].en;
+    }
   }
 
   /* Sukuna's domain chant - PARKED: voice removed for now.
