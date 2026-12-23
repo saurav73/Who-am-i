@@ -181,7 +181,15 @@
      so applying it here cannot loop. A cleared theme falls back to the
      OS scheme, matching initTheme. */
   window.addEventListener("storage", function (ev) {
-    if (ev.key === THEME_KEY) {
+    if (ev.key === null) {
+      /* localStorage.clear() in another tab reports a null key; both
+         saved choices are gone, so reset to the defaults initTheme
+         would pick on a fresh visit. */
+      cancelAnimeTransition();
+      animeSub = "jjk";
+      syncSubUI();
+      applyTheme(colorSchemeQuery && colorSchemeQuery.matches ? "dark" : "light");
+    } else if (ev.key === THEME_KEY) {
       cancelAnimeTransition();
       if (ev.newValue === null) {
         applyTheme(colorSchemeQuery && colorSchemeQuery.matches ? "dark" : "light");
