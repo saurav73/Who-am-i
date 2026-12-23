@@ -2,6 +2,13 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-23
+- Cross-tab clear: `assets/js/main.js` now handles a null storage-event key, which is what `localStorage.clear()` in another tab reports. The Dec 21 cross-tab sync handled a removed `ss-theme` key, but a full clear left an open tab in its anime theme and One Piece sub-mode after both saved choices were wiped; a null key now cancels any pending anime entry, resets the sub-mode to the `jjk` default and falls back to the OS colour scheme, matching a fresh visit. Cache-bust bumped to `20261223a` across all 48 references and the README version note updated (commit 78a3564)
+- Ad rows: the 8 `post-row-ad` containers (blog index plus 7 posts) no longer carry `aria-hidden="true"`. A filled AdSense unit is interactive and keyboard-focusable, so focus could land inside a subtree screen readers are told to ignore; the ads now announce themselves normally (commit 39fe459)
+- Anime kicker language: the home-page anime kicker now wraps its Japanese half in a `lang="ja"` span, in both the static markup and the JS that rewrites it per sub-mode. The Dec 21 pass tagged the 13 `jp-sub` heading spans but missed the kicker, whose Japanese episode title inherited `lang="en"` (commit 6fad24d)
+- sitemap.xml: all 15 lastmods moved to 2026-12-23, since every listed page changed today (cache-bust; blog and posts also gained the ad-row update, index the kicker language span)
+- Re-verified: node --check passes on main.js plus stubbed tests (storage clear resets anime/onepiece to light/jjk and to dark under a dark OS, normal theme sync unaffected, kicker renders the lang="ja" span for both sub-modes), no ad row carries aria-hidden, all 22 JSON-LD blocks parse, sitemap XML parses, all 48 cache-busting references share `v=20261223a`, and the showcase ban holds (no calculator projects in any HTML page or post)
+
 ## 2026-12-22
 - Anime entry race: `assets/js/main.js` now tracks and can cancel a pending anime-mode entry transition. The transition applied the anime theme 200ms after the click, so a rapid second click on the anime button, a theme-toggle click, or a theme choice made in another tab was overridden when the pending timer fired, and repeated clicks stacked transition overlays; a second anime click during entry now counts as toggle-off. Cache-bust bumped to `20261222a` across all 48 references and the README version note updated (commit 71d83ec)
 - Decorative portraits: the aria-hidden anime illustration on `index.html` and `about.html` and the JS-inserted JJK portrait now carry an empty `alt`; they are duplicates of the labelled main portrait but carried meaningful alt text, which assistive tech may still announce despite `aria-hidden` (commit 39268f9)
