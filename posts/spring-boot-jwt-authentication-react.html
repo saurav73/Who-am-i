@@ -191,7 +191,7 @@
         <h2>The login flow</h2>
         <p>The flow has four steps and it never changes: the React app posts the username and password to a public login endpoint. The backend checks the password, and if it matches, generates a token and sends it back. React stores the token in memory. From then on, every API call carries the token in the <code>Authorization: Bearer &lt;token&gt;</code> header, and a filter on the backend validates it before the request reaches your controller. No sessions, nothing stored server-side, which is exactly why JWT fits APIs that serve a React frontend.</p>
 
-        <div class="post-row-ad" aria-hidden="true">
+        <div class="post-row-ad">
           <ins class="adsbygoogle"
                style="display:block; text-align:center;"
                data-ad-layout="in-article"

@@ -191,7 +191,7 @@
         <h2>The signature symptom: works in Postman, fails in React</h2>
         <p>Postman is not a browser, so it never enforces CORS. If an endpoint works in Postman but fails from React with "has been blocked by CORS policy" or a failed preflight, the backend is fine and the wiring between the two is not. For certain requests, the browser first sends a preflight <code>OPTIONS</code> request asking for permission; only when the server answers correctly does the real request go out. Any fix that ignores the preflight is incomplete.</p>
 
-        <div class="post-row-ad" aria-hidden="true">
+        <div class="post-row-ad">
           <ins class="adsbygoogle"
                style="display:block; text-align:center;"
                data-ad-layout="in-article"
