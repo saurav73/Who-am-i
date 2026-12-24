@@ -944,12 +944,15 @@ footer {
 .article-body .post-row-ad { padding: 30px 0; border-bottom: none; }
 
 /* ---------- print ----------
-   Fixed chrome (pill nav, skip link, anime sub-tabs, petal canvas) and
-   ad rows repeat or float over every printed page, and .reveal content
-   below the fold is still opacity 0 until scrolled to, so printing a
-   post dropped both the navigation overlay and unrevealed sections. */
+   Fixed chrome (pill nav, skip link, anime mode cluster, petal canvas,
+   entry-transition overlay) and ad rows repeat or float over every
+   printed page, and .reveal content below the fold is still opacity 0
+   until scrolled to, so printing a post dropped both the navigation
+   overlay and unrevealed sections. The mode cluster is listed whole:
+   hiding only its .anime-sub half left the fixed anime bookmark tab
+   floating over the printout. */
 @media print {
-  .pill-nav, .skip-link, .anime-sub, #petals, .post-row-ad { display: none !important; }
+  .pill-nav, .skip-link, .mode-cluster, .anime-sub, #petals, .anime-transition, .post-row-ad { display: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   body { padding-bottom: 0; }
   .article-head { padding-top: 24px; }
