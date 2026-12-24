@@ -205,7 +205,9 @@
         applyTheme(ev.newValue);
       }
     } else if (ev.key === SUB_KEY) {
-      var sub = ev.newValue === "bleach" ? "jjk" : ev.newValue;
+      /* A removed sub-mode (null) falls back to the jjk default, matching
+         initTheme on a fresh visit; bleach migrates the same way. */
+      var sub = (ev.newValue === null || ev.newValue === "bleach") ? "jjk" : ev.newValue;
       if (sub === "onepiece" || sub === "jjk") {
         animeSub = sub;
         syncSubUI();
