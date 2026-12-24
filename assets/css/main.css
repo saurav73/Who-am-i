@@ -63,6 +63,20 @@ button:focus-visible,
   outline-offset: 3px;
 }
 
+/* Forced-colors mode (Windows High Contrast) discards the background
+   fills that mark the current nav item, the active anime bookmark tab
+   and the selected sub-mode tab, leaving them visually identical to
+   their inactive neighbours; a Highlight outline restores the state
+   (aria-current / aria-pressed already carry it for assistive tech). */
+@media (forced-colors: active) {
+  .nav-btn.active,
+  .mode-tab.active,
+  .sub-tab.is-active {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
 /* ---------- serif accent ---------- */
 .serif {
   font-family: "Instrument Serif", Georgia, serif;
