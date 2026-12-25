@@ -344,6 +344,14 @@
     if (!petalCanvas) { return; }
     petalCanvas.width = window.innerWidth;
     petalCanvas.height = window.innerHeight;
+    /* Keep live petals inside the new bounds: shrinking the window
+       (or rotating a phone) left petals beyond the right edge, and
+       drawPetals only recycles on the vertical axis, so they stayed
+       invisible and the field thinned out until each one cycled. */
+    for (var i = 0; i < petals.length; i++) {
+      petals[i].x = Math.min(Math.max(petals[i].x, 0), petalCanvas.width);
+      petals[i].y = Math.min(Math.max(petals[i].y, 0), petalCanvas.height);
+    }
   }
 
   function drawPetals(dt, t) {
