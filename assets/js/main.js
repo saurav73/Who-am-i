@@ -313,6 +313,16 @@
       reduceMotion = reduceMotionQuery.matches;
       if (reduceMotion) {
         stopPetals();
+        /* Enabling reduced motion during the anime entry transition
+           left the flash/burst overlay playing out (the click-time
+           check had already passed). Drop the overlay at once; if
+           the theme had not flipped yet, apply anime instantly,
+           since the visitor already chose it. */
+        var wasPending = pendingAnimeEntry;
+        if (wasPending || animeTransitionOverlay) {
+          cancelAnimeTransition();
+          if (wasPending) { applyTheme("anime"); }
+        }
       } else if (root.getAttribute("data-theme") === "anime") {
         startPetals();
       }
