@@ -664,4 +664,23 @@ html[data-theme="anime"][data-anime="jjk"] .sub-tab.is-active {
     animation: none;
     opacity: 1;
   }
+  /* Hover lifts in anime mode use higher-specificity selectors than
+     the main.css reduced-motion block, so they need cancelling here;
+     the portrait keeps its resting tilt instead of jumping upright. */
+  html[data-theme="anime"] a.card:hover,
+  html[data-theme="anime"] a.method:hover,
+  html[data-theme="anime"] .btn-primary:hover,
+  html[data-theme="anime"] .btn-ghost:hover,
+  html[data-theme="anime"] .btn:active,
+  html[data-theme="anime"] .social-btn:hover,
+  html[data-theme="anime"] .post-row:hover,
+  html[data-theme="anime"] .post-row:hover .post-row-arrow { transform: none; }
+  html[data-theme="anime"] .portrait-card:hover { transform: rotate(-1deg); }
+  /* Entry-transition overlay: main.js already skips it when reduced
+     motion is on at click time; if the setting flips mid-entry the
+     flash/burst must not play out. With animations off every layer
+     stays at its opacity-0 base while the JS timers finish. */
+  .anime-transition, .anime-transition .at-flash, .anime-transition .at-burst,
+  .anime-transition .at-burst::before, .anime-transition .at-don,
+  .anime-transition .at-sub { animation: none; }
 }

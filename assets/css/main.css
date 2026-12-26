@@ -974,3 +974,23 @@ footer {
   .article-head { padding-top: 24px; }
   .wrap { width: 100%; }
 }
+
+/* ---------- reduced motion (late overrides) ----------
+   The reduced-motion block above only covered reveal, the ticker, the
+   pulse dot and the mode-tab beacon. Everything else still animated:
+   the pill nav slid away on scroll, cards/buttons/social icons lifted
+   on hover, the theme icon morphed with a spring, and the post-row
+   arrow slid diagonally. This block sits last so it also wins over
+   the blog rules defined after the earlier block. Transforms that
+   carry state (nav centring, tooltip position, theme-icon poses,
+   the portrait's resting tilt) are kept; only the movement goes. */
+@media (prefers-reduced-motion: reduce) {
+  body, .pill-nav, .nav-btn, .nav-btn::after, .theme-icon svg,
+  .mode-tab, .sub-tab, .btn, .portrait-card, .card, .card-link svg,
+  .tag, .method, .social-btn, .field input, .field textarea,
+  .post-row h2, .post-row-arrow { transition: none; }
+  .nav-btn:hover, .nav-btn:active, .btn-primary:hover, .btn-ghost:hover,
+  .btn:active, a.card:hover, a.card:hover .card-link svg, a.method:hover,
+  .social-btn:hover, .post-row:hover .post-row-arrow { transform: none; }
+  .portrait-card:hover { transform: rotate(2deg); }
+}
