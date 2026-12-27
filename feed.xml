@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Saurav Shrestha's Blog</title>
+    <link>https://saurabshrestha.com.np/blog.html</link>
+    <description>Tutorials and notes by Saurav Shrestha on Java, Spring Boot, React.js and MySQL, written from Lalitpur, Nepal. Practical guides for developers.</description>
+    <language>en</language>
+    <atom:link href="https://saurabshrestha.com.np/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>React and Spring Boot CORS Errors: A Beginner's Fix Guide</title>
+      <link>https://saurabshrestha.com.np/posts/react-spring-boot-cors-errors.html</link>
+      <guid isPermaLink="true">https://saurabshrestha.com.np/posts/react-spring-boot-cors-errors.html</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 +0545</pubDate>
+      <category>Full Stack</category>
+      <description>Your Spring Boot API works in Postman but React gets blocked: CORS explained, with the config and dev proxy fixes beginners need.</description>
+    </item>
+    <item>
+      <title>JWT Authentication in Spring Boot and React: A Beginner Guide</title>
+      <link>https://saurabshrestha.com.np/posts/spring-boot-jwt-authentication-react.html</link>
+      <guid isPermaLink="true">https://saurabshrestha.com.np/posts/spring-boot-jwt-authentication-react.html</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 +0545</pubDate>
+      <category>Spring Boot</category>
+      <description>JWT login in Spring Boot and React: the Security config, token filter, login endpoint, and how the frontend sends the token.</description>
+    </item>
+    <item>
+      <title>Spring Boot MySQL Connection Errors: Fixes That Work</title>
+      <link>https://saurabshrestha.com.np/posts/spring-boot-mysql-connection-errors.html</link>
+      <guid isPermaLink="true">https://saurabshrestha.com.np/posts/spring-boot-mysql-connection-errors.html</guid>
+      <pubDate>Tue, 06 Oct 2026 00:00:00 +0545</pubDate>
+      <category>MySQL</category>
+      <description>Spring Boot cannot connect to MySQL? Fix the five startup errors beginners hit most: DataSource failures, access denied and unknown database.</description>
+    </item>
+    <item>
+      <title>ESP32 Home Automation in Nepal: A Beginner's Guide</title>
+      <link>https://saurabshrestha.com.np/posts/esp32-home-automation-nepal.html</link>
+      <guid isPermaLink="true">https://saurabshrestha.com.np/posts/esp32-home-automation-nepal.html</guid>
+      <pubDate>Sun, 27 Sep 2026 00:00:00 +0545</pubDate>
+      <category>IoT</category>
+      <description>ESP32 home automation in Nepal: wiring a DHT11 sensor, reading temperature and controlling relays. A beginner-friendly IoT guide with code.</description>
+    </item>
+    <item>
+      <title>Spring Boot REST API Best Practices: A Field Guide</title>
+      <link>https://saurabshrestha.com.np/posts/spring-boot-rest-api-best-practices.html</link>
+      <guid isPermaLink="true">https://saurabshrestha.com.np/posts/spring-boot-rest-api-best-practices.html</guid>
+      <pubDate>Sun, 20 Sep 2026 00:00:00 +0545</pubDate>
+      <category>Java</category>
+      <description>Spring Boot REST API best practices: layered architecture, validation, error handling, MySQL setup. A field guide for Java devs.</description>
+    </item>
+    <item>
+      <title>React.js for Beginners: Building a Poetry Platform</title>
+      <link>https://saurabshrestha.com.np/posts/react-beginners-poetry-platform.html</link>
+      <guid isPermaLink="true">https://saurabshrestha.com.np/posts/react-beginners-poetry-platform.html</guid>
+      <pubDate>Sat, 12 Sep 2026 00:00:00 +0545</pubDate>
+      <category>React</category>
+      <description>React.js beginner tutorial built around a real poetry platform: components, state, props and feeds. Learn React by building something real.</description>
+    </item>
+    <item>
+      <title>Building a Book Marketplace with Java and MySQL</title>
+      <link>https://saurabshrestha.com.np/posts/java-mysql-book-marketplace.html</link>
+      <guid isPermaLink="true">https://saurabshrestha.com.np/posts/java-mysql-book-marketplace.html</guid>
+      <pubDate>Sat, 05 Sep 2026 00:00:00 +0545</pubDate>
+      <category>Java</category>
+      <description>Build a second-hand book marketplace with Java and MySQL: REST APIs, authentication, user roles and session handling, explained for beginners.</description>
+    </item>
+  </channel>
+</rss>

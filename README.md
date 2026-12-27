@@ -27,14 +27,14 @@ Static HTML / CSS / vanilla JS. No build step, no framework. Hosted on **GitHub 
 | `projects.html`, `work.html` | Projects / work |
 | `assets/` | CSS, JS, images (26 files: 2 CSS, 1 JS, 22 files in `img/` — 20 JPG + 1 PNG + the favicon `favicon.ico` — and `Image.jpeg` at the assets root) |
 | `CNAME` | Custom domain (`saurabshrestha.com.np`) |
-| `sitemap.xml`, `robots.txt`, `llms.txt` | SEO / AI crawler files |
+| `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml` | SEO / AI crawler files + blog RSS feed (7 items, newest first, autodiscovery link on all 15 content pages) |
 | `privacy.html`, `terms.html` | Privacy policy and terms pages (both in the sitemap) |
 | `ads.txt` | AdSense seller authorization file |
 | `thumbnail-checklist.pdf`, `5-money-traps-checklist.pdf` | Free downloadable checklists offered to readers |
 | `google7c9e2fcdb4f1a882.html` | Google Search Console ownership verification |
 | `CHANGELOG.md` | Dated record of shipped work |
 
-10 HTML pages at the root: 8 content pages (`index`, `about`, `blog`, `contact`, `projects`, `work`, `privacy`, `terms`) plus `404.html` and the Search Console verification file, counted from the repo root. In total the repo holds 17 HTML files (10 root + 7 in `posts/`). The repo root holds 19 files in total: the 10 HTML files plus `README.md`, `CHANGELOG.md`, `CNAME`, `ads.txt`, `robots.txt`, `sitemap.xml`, `llms.txt`, and the 2 checklist PDFs, counted from the repo root. Git tracks 52 files in total across the repo, the largest group being `assets/img/` with 22 images, counted with `git ls-files`.
+10 HTML pages at the root: 8 content pages (`index`, `about`, `blog`, `contact`, `projects`, `work`, `privacy`, `terms`) plus `404.html` and the Search Console verification file, counted from the repo root. In total the repo holds 17 HTML files (10 root + 7 in `posts/`). The repo root holds 20 files in total: the 10 HTML files plus `README.md`, `CHANGELOG.md`, `CNAME`, `ads.txt`, `robots.txt`, `sitemap.xml`, `llms.txt`, `feed.xml`, and the 2 checklist PDFs, counted from the repo root. Git tracks 53 files in total across the repo, the largest group being `assets/img/` with 22 images, counted with `git ls-files`.
 
 ## Deploying
 
