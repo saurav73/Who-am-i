@@ -684,3 +684,71 @@ html[data-theme="anime"][data-anime="jjk"] .sub-tab.is-active {
   .anime-transition .at-burst::before, .anime-transition .at-don,
   .anime-transition .at-sub { animation: none; }
 }
+
+/* ---------- print ----------
+   Anime mode is a dark theme, and printers drop backgrounds by
+   default, so printing from anime mode put near-white ink (and the
+   white-on-black label boxes, whose black fill never reaches paper)
+   on white paper. Force the light palette and drop the anime-only
+   decoration; the real portrait prints instead of the illustration
+   overlay. This block sits in anime.css, after the palette rules it
+   overrides, because main.css loads first and would lose. */
+@media print {
+  html[data-theme="anime"],
+  html[data-theme="anime"][data-anime="jjk"] {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-2: #F4F4F1;
+    --ink: #17171A;
+    --muted: #4B4B52;
+    --hairline: rgba(23, 23, 26, .18);
+    --accent: #4F46E5;
+    --accent-2: #FF2E4C;
+    --accent-soft: rgba(79, 70, 229, .08);
+    --nav-bg: #FFFFFF;
+    color-scheme: light;
+  }
+  html[data-theme="anime"] body { background: #FFFFFF; }
+  html[data-theme="anime"] body::before,
+  html[data-theme="anime"] body::after,
+  html[data-theme="anime"][data-anime="jjk"]::before,
+  html[data-theme="anime"] .anime-kicker,
+  html[data-theme="anime"] .jp-vertical,
+  html[data-theme="anime"] .jp-sub,
+  html[data-theme="anime"] .speed-lines,
+  html[data-theme="anime"] .portrait-card img.profile-anime,
+  html[data-theme="anime"] .portrait-card img.profile-jjk,
+  html[data-theme="anime"] .portrait-shine { display: none !important; }
+  html[data-theme="anime"] .label,
+  html[data-theme="anime"] .footer-inner span:last-child {
+    background: none;
+    color: var(--muted);
+    box-shadow: none;
+    transform: none;
+    padding: 0;
+  }
+  /* The EP. badge is white text on a red fill that paper never gets,
+     and the code-block background is near-black under now-dark ink
+     if the reader does print backgrounds. */
+  html[data-theme="anime"] .section-head h2::before { display: none; }
+  html[data-theme="anime"] .article-body pre { background: var(--surface-2); }
+  html[data-theme="anime"] .hero h1 .anime-outline {
+    color: inherit;
+    -webkit-text-stroke: 0;
+    filter: none;
+  }
+  html[data-theme="anime"] .section-head h2,
+  html[data-theme="anime"] .page-head h1,
+  html[data-theme="anime"] .card h2,
+  html[data-theme="anime"] .card h3,
+  html[data-theme="anime"] .article-body h2 { text-shadow: none; }
+  html[data-theme="anime"] .card,
+  html[data-theme="anime"] .method,
+  html[data-theme="anime"] .form-card,
+  html[data-theme="anime"] .post-row,
+  html[data-theme="anime"] .portrait-card {
+    box-shadow: none;
+    transform: none;
+    animation: none;
+  }
+}

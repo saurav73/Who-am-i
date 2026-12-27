@@ -968,11 +968,30 @@ footer {
    hiding only its .anime-sub half left the fixed anime bookmark tab
    floating over the printout. */
 @media print {
-  .pill-nav, .skip-link, .mode-cluster, .anime-sub, #petals, .anime-transition, .post-row-ad { display: none !important; }
+  .pill-nav, .skip-link, .mode-cluster, .anime-sub, #petals, .anime-transition, .post-row-ad, .ticker { display: none !important; }
   .reveal { opacity: 1; transform: none; transition: none; }
   body { padding-bottom: 0; }
-  .article-head { padding-top: 24px; }
+  .hero, .page-head, .article-head { padding-top: 24px; }
+  /* The primary button is light text on a dark fill; with backgrounds
+     dropped it printed as invisible text in every theme. */
+  .btn-primary { background: none; color: var(--ink); border-color: var(--ink); box-shadow: none; }
   .wrap { width: 100%; }
+  /* Printers drop backgrounds by default, so a dark-theme page printed
+     near-white ink on white paper. Force the light palette on paper;
+     anime.css carries the matching override for anime mode, whose
+     palette rules would otherwise win from the later stylesheet. */
+  html[data-theme="dark"] {
+    --bg: #FFFFFF;
+    --surface: #FFFFFF;
+    --surface-2: #F4F4F1;
+    --ink: #17171A;
+    --muted: #4B4B52;
+    --hairline: rgba(23, 23, 26, .18);
+    --accent: #4F46E5;
+    --accent-soft: rgba(79, 70, 229, .08);
+    --nav-bg: #FFFFFF;
+    color-scheme: light;
+  }
 }
 
 /* ---------- reduced motion (late overrides) ----------
