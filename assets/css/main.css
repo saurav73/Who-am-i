@@ -67,13 +67,22 @@ button:focus-visible,
    fills that mark the current nav item, the active anime bookmark tab
    and the selected sub-mode tab, leaving them visually identical to
    their inactive neighbours; a Highlight outline restores the state
-   (aria-current / aria-pressed already carry it for assistive tech). */
+   (aria-current / aria-pressed already carry it for assistive tech).
+   The contact fields need the same treatment: their focus ring is a
+   box-shadow, which forced-colors mode drops, and their outline is
+   none, so a focused field was indistinguishable from an unfocused
+   one. */
 @media (forced-colors: active) {
   .nav-btn.active,
   .mode-tab.active,
   .sub-tab.is-active {
     outline: 2px solid Highlight;
     outline-offset: -2px;
+  }
+  .field input:focus,
+  .field textarea:focus {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
   }
 }
 
