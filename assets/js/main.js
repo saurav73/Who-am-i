@@ -401,8 +401,16 @@
     petalCanvas = document.createElement("canvas");
     petalCanvas.id = "petals";
     petalCanvas.setAttribute("aria-hidden", "true");
-    document.body.appendChild(petalCanvas);
     petalCtx = petalCanvas.getContext("2d");
+    if (!petalCtx) {
+      /* No 2d context (canvas blocked or unsupported): drawPetals would
+         throw on its first frame and the dead canvas left in
+         petalCanvas would block every later retry. Skip the petals;
+         the theme itself has already applied. */
+      petalCanvas = null;
+      return;
+    }
+    document.body.appendChild(petalCanvas);
     resizePetals();
     window.addEventListener("resize", resizePetals);
     petals = [];
