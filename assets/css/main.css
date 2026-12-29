@@ -37,7 +37,13 @@ html[data-theme="dark"] {
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Keep anchored and keyboard-focused content clear of the fixed
+     pill nav (32px offset + 60px height) when the browser scrolls
+     it into view. */
+  scroll-padding-top: 108px;
+}
 
 body {
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
