@@ -27,7 +27,7 @@ Static HTML / CSS / vanilla JS. No build step, no framework. Hosted on **GitHub 
 | `projects.html`, `work.html` | Projects / work |
 | `assets/` | CSS, JS, images (26 files: 2 CSS, 1 JS, 22 files in `img/` — 20 JPG + 1 PNG + the favicon `favicon.ico` — and `Image.jpeg` at the assets root) |
 | `CNAME` | Custom domain (`saurabshrestha.com.np`) |
-| `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml` | SEO / AI crawler files + blog RSS feed (7 items, newest first, autodiscovery link on all 15 content pages) |
+| `sitemap.xml`, `robots.txt`, `llms.txt`, `feed.xml` | SEO / AI crawler files + blog RSS feed (7 items, newest first, autodiscovery link on all 15 content pages plus the 404 page) |
 | `privacy.html`, `terms.html` | Privacy policy and terms pages (both in the sitemap) |
 | `ads.txt` | AdSense seller authorization file |
 | `thumbnail-checklist.pdf`, `5-money-traps-checklist.pdf` | Free downloadable checklists offered to readers |
