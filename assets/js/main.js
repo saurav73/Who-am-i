@@ -453,6 +453,12 @@
     img.className = "profile-jjk";
     img.alt = ""; /* decorative duplicate of the labelled portrait */
     img.setAttribute("aria-hidden", "true");
+    /* Same intrinsic size and async decoding as the static
+       profile-anime img beside it, so the browser reserves the
+       right box instead of guessing until the file arrives. */
+    img.width = 1164;
+    img.height = 1200;
+    img.decoding = "async";
     img.addEventListener("load", function () {
       card.classList.add("has-jjk-art");
     });
