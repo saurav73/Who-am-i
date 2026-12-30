@@ -944,6 +944,9 @@ footer {
   border: 1px solid var(--hairline);
   border-radius: 6px;
   padding: .1em .4em;
+  /* Long unbroken tokens (a JDBC URL, say) have no wrap point and
+     pushed past the edge of narrow phone screens. */
+  overflow-wrap: anywhere;
 }
 .article-body pre code { background: none; border: none; padding: 0; }
 .post-nav {
@@ -955,6 +958,9 @@ footer {
   margin-top: 30px;
   padding-top: 26px;
 }
+/* Newer/older titles are long; .text-link is nowrap for the short
+   section links, which forced these past narrow phone screens. */
+.post-nav .text-link { white-space: normal; }
 
 /* ---- Blog index: classic article list ---- */
 .post-list { border-top: 1px solid var(--hairline); }
