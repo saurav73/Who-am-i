@@ -459,6 +459,11 @@
     img.width = 1164;
     img.height = 1200;
     img.decoding = "async";
+    /* Only anime/JJK mode ever shows this art, but the eager load
+       fetched its 91KB on every home/about visit, light theme
+       included. Lazy loading defers it until the portrait is
+       actually displayed, like the static profile-anime img. */
+    img.loading = "lazy";
     img.addEventListener("load", function () {
       card.classList.add("has-jjk-art");
     });
