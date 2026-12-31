@@ -2,6 +2,24 @@
 
 Dated record of shipped work on this portfolio site. Newest first.
 
+## 2026-12-30
+- JJK portrait size: the JS-inserted JJK portrait now carries its real 1164x1200 size, matching the static anime portrait beside it (commit 730c903)
+- Post links on phones: long post links no longer overflow small screens (commit 06c9bad)
+- 404 feed link: the 404 page now carries the blog RSS autodiscovery link like every content page (commit 76cadf1)
+- llms.txt: blog posts are listed newest first, matching the blog index order (commit abb1ff4)
+
+## 2026-12-29
+- Sitemap dates: all 15 lastmods moved to 2026-12-29 after the day's changes (commit 93d2238)
+- Email field: phones no longer autocorrect the contact email field (commit 3ab8738)
+- Code blocks: blog post code blocks are labelled for assistive tech (commit c240b90)
+- Focus clearance: keyboard-focused content now stays clear of the fixed pill nav (commit ec063c0)
+
+## 2026-12-28
+- Petal canvas guard: anime petals are skipped when the canvas has no 2d context, instead of throwing and blocking every later retry (commit 6fae872)
+- Forced-colors focus: focused contact fields get a Highlight outline in Windows High Contrast, where their box-shadow ring is dropped (commit 7274cff)
+- Privacy list fix: the unclosed nested list on the privacy page is now one valid list (commit bba017e)
+- Anime kicker default: the static kicker text now matches the JJK default instead of flashing the One Piece text (commit 3b4d24d)
+
 ## 2026-12-27
 - Print themes: printing from dark or anime mode now produces a readable page. The print stylesheet hid the fixed chrome but kept the active palette, and printers drop backgrounds by default, so those pages printed near-white ink, white-on-black label boxes and the transparent-outline hero heading on white paper; `assets/css/main.css` forces the light palette for dark, a new print block in `assets/css/anime.css` does the same for anime/JJK (it has to live there, since anime.css loads after main.css and would win), anime-only decoration and the illustration overlays are dropped so the real portrait prints, the primary button no longer prints as invisible light text without its fill, the decorative skills ticker is hidden, and hero/page-head top padding drops from 150px to 24px like article-head already did. Cache-bust bumped to `20261227a` across all 48 references and the README version note updated (commit 6b443c8)
 - Pre-paint theme fallback: the inline head script on all 16 pages now gives each localStorage read its own try. The saved-theme read, the OS colour-scheme fallback and the theme-color update shared one try, so where localStorage access throws (blocked cookies, some private modes) the script died and dark-OS visitors got the light default until main.js ran, the flash the script exists to prevent; a throwing sub-mode read now defaults to `jjk` instead of skipping the theme-color update (commit 2eeaec1)
