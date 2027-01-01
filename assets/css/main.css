@@ -38,6 +38,10 @@ html[data-theme="dark"] {
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html {
+  /* Stop mobile Safari inflating text when the phone turns landscape;
+     the layout is already responsive at every width. */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   scroll-behavior: smooth;
   /* Keep anchored and keyboard-focused content clear of the fixed
      pill nav (32px offset + 60px height) when the browser scrolls
