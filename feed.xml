@@ -5,6 +5,7 @@
     <link>https://saurabshrestha.com.np/blog.html</link>
     <description>Tutorials and notes by Saurav Shrestha on Java, Spring Boot, React.js and MySQL, written from Lalitpur, Nepal. Practical guides for developers.</description>
     <language>en</language>
+    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 +0545</lastBuildDate>
     <atom:link href="https://saurabshrestha.com.np/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
       <title>React and Spring Boot CORS Errors: A Beginner's Fix Guide</title>
