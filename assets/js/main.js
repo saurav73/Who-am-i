@@ -296,6 +296,11 @@
   /* ---------- sakura petals (anime mode only) ---------- */
   var petalCanvas = null;
   var petalCtx = null;
+  var petalViewW = 0; /* CSS-pixel viewport size; the canvas backing
+     store is scaled by devicePixelRatio in resizePetals, so petal
+     coordinates stay in CSS pixels while the drawing stays sharp
+     on retina screens instead of being upscaled and blurry. */
+  var petalViewH = 0;
   var petalRaf = 0;
   var petals = [];
   var PARTICLE_MODES = {
@@ -337,8 +342,8 @@
   function newPetal(anywhere) {
     var colors = particleMode.colors;
     return {
-      x: Math.random() * petalCanvas.width,
-      y: anywhere ? Math.random() * petalCanvas.height : (particleMode.rise ? petalCanvas.height + 20 : -20),
+      x: Math.random() * petalViewW,
+      y: anywhere ? Math.random() * petalViewH : (particleMode.rise ? petalViewH + 20 : -20),
       size: 6 + Math.random() * 9,
       speed: 30 + Math.random() * 55,
       sway: 20 + Math.random() * 40,
@@ -352,26 +357,32 @@
 
   function resizePetals() {
     if (!petalCanvas) { return; }
-    petalCanvas.width = window.innerWidth;
-    petalCanvas.height = window.innerHeight;
+    petalViewW = window.innerWidth;
+    petalViewH = window.innerHeight;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    petalCanvas.width = Math.round(petalViewW * dpr);
+    petalCanvas.height = Math.round(petalViewH * dpr);
+    /* Setting canvas.width resets the transform, so re-apply the
+       device-pixel scale after every resize. */
+    if (petalCtx) { petalCtx.setTransform(dpr, 0, 0, dpr, 0, 0); }
     /* Keep live petals inside the new bounds: shrinking the window
        (or rotating a phone) left petals beyond the right edge, and
        drawPetals only recycles on the vertical axis, so they stayed
        invisible and the field thinned out until each one cycled. */
     for (var i = 0; i < petals.length; i++) {
-      petals[i].x = Math.min(Math.max(petals[i].x, 0), petalCanvas.width);
-      petals[i].y = Math.min(Math.max(petals[i].y, 0), petalCanvas.height);
+      petals[i].x = Math.min(Math.max(petals[i].x, 0), petalViewW);
+      petals[i].y = Math.min(Math.max(petals[i].y, 0), petalViewH);
     }
   }
 
   function drawPetals(dt, t) {
-    petalCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+    petalCtx.clearRect(0, 0, petalViewW, petalViewH);
     for (var i = 0; i < petals.length; i++) {
       var p = petals[i];
       p.y += (particleMode.rise ? -1 : 1) * p.speed * dt;
       p.x += Math.sin(t * 1.4 + p.phase) * p.sway * dt;
       p.rot += p.rotSpeed * dt;
-      var out = particleMode.rise ? (p.y < -24) : (p.y > petalCanvas.height + 24);
+      var out = particleMode.rise ? (p.y < -24) : (p.y > petalViewH + 24);
       if (out) { petals[i] = newPetal(false); continue; }
       petalCtx.save();
       petalCtx.translate(p.x, p.y);
